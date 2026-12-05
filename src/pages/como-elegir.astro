@@ -1,28 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Aviso from "../components/Aviso.astro";
+import ModoDeUso from "../components/ModoDeUso.astro";
+import { getCollection } from "astro:content";
+import { MOMENTOS } from "../content/config";
+
+const elixires = (await getCollection("elixires")).sort((a, b) => a.data.orden - b.data.orden);
 ---
 
-<BaseLayout titulo="Cómo elegir y usar" descripcion="Guía para elegir un preparado de Flores de Bach según el momento que estás viviendo.">
+<BaseLayout titulo="Cómo elegir y usar" descripcion="Guía para elegir un elixir floral según el momento que estás viviendo.">
   <p class="borrador">Borrador: texto pendiente de revisión por Ivi.</p>
   <h1>Cómo elegir y usar</h1>
 
   <h2>Según el momento</h2>
-  <table>
-    <thead><tr><th>Si estás viviendo…</th><th>Preparado</th></tr></thead>
-    <tbody>
-      <tr><td>Noches con la mente inquieta</td><td><a href="/tienda/dulces-suenos/">Dulces Sueños</a></td></tr>
-      <tr><td>Exámenes, estudio o hablar en público</td><td><a href="/tienda/luz-interior/">Luz Interior</a></td></tr>
-      <tr><td>Un susto, una mala noticia o nervios del momento</td><td><a href="/tienda/rescate-emocional/">Rescate Emocional</a></td></tr>
-      <tr><td>Algo más personal o que no encaja en lo anterior</td><td><a href="/tienda/formula-personalizada/">Fórmula personalizada</a></td></tr>
-    </tbody>
-  </table>
+  {
+    MOMENTOS.map((m) => {
+      const lista = elixires.filter((e) => e.data.momento === m);
+      return lista.length > 0 && (
+        <section>
+          <h3>{m}</h3>
+          <ul>{lista.map((e) => <li><a href={`/tienda/${e.slug}/`}>Elixir {e.data.nombre}</a>: {e.data.bajada.charAt(0).toLowerCase() + e.data.bajada.slice(1)}.</li>)}</ul>
+        </section>
+      );
+    })
+  }
 
-  <h2>Modo de uso</h2>
-  <p>Pendiente: cantidad de gotas, frecuencia, cuánto dura un frasco.</p>
-
-  <h2>Conservación</h2>
-  <p>Pendiente: dónde guardarlo y cuánto dura una vez abierto.</p>
+  <ModoDeUso />
 
   <h2>Preguntas frecuentes</h2>
   <p>Pendiente: por ejemplo, si se puede usar en niños, durante el embarazo o junto con otros tratamientos.</p>
@@ -30,7 +33,3 @@ import Aviso from "../components/Aviso.astro";
   <Aviso />
 </BaseLayout>
 
-<style>
-  table { border-collapse: collapse; width: 100%; max-width: 44rem; background: var(--papel); }
-  th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--borde); }
-</style>

@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Precio from "./Precio.astro";
+import Etiqueta from "./Etiqueta.astro";
+interface Props { elixir: CollectionEntry<"elixires"> }
+const { elixir } = Astro.props;
+const d = elixir.data;
+const url = `/tienda/${elixir.slug}/`;
+---
+
+<article class="tarjeta">
+  <a href={url}>
+    {d.imagen ? <img src={d.imagen} alt={d.alt ?? `Elixir ${d.nombre}`} loading="lazy" /> : <Etiqueta nombre={d.nombre} acuarela={d.acuarela} />}
+  </a>
+  <div class="cuerpo">
+    <span class="momento">{d.momento}</span>
+    <h3><a href={url}>Elixir {d.nombre}</a></h3>
+    <p>{d.bajada}</p>
+    <Precio precio={d.precio} />
+  </div>
+</article>
+
+<style>
+  .tarjeta { background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .tarjeta a { text-decoration: none; }
+  .tarjeta img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+  .cuerpo { padding: 1rem 1.2rem 1.3rem; }
+  .momento { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--salvia); font-weight: 600; }
+  h3 { margin: 0.2rem 0 0.4rem; font-size: 1.3rem; }
+  h3 a { color: var(--tinta); }
+  p { margin: 0 0 0.6rem; color: var(--tinta-suave); }
+</style>

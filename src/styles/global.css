@@ -1,14 +1,14 @@
 :root {
-  --crema: #f7f1e6;
-  --papel: #fffaf2;
-  --tinta: #3b2f2a;
+  --crema: #f3ece0;
+  --papel: #faf5ea;
+  --tinta: #3b2a22;
   --tinta-suave: #6b5d55;
   --lavanda: #8c7aa9;
-  --salvia: #7d9a78;
-  --ambar: #a0612b;
+  --salvia: #9caf88;
+  --ambar: #8a4b1c;
   --borde: #e6dccb;
-  --serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--crema); color: var(--tinta); font-family: var(--sans); line-height: 1.6; }

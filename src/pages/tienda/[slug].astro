@@ -3,30 +3,32 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Aviso from "../../components/Aviso.astro";
 import Precio from "../../components/Precio.astro";
+import Etiqueta from "../../components/Etiqueta.astro";
+import ModoDeUso from "../../components/ModoDeUso.astro";
+import { asociacion } from "../../data/flores";
+import { CATEGORIAS } from "../../content/config";
 
 export async function getStaticPaths() {
-  const preparados = await getCollection("preparados");
-  return preparados.map((preparado) => ({ params: { slug: preparado.slug }, props: { preparado } }));
+  const elixires = await getCollection("elixires");
+  return elixires.map((elixir) => ({ params: { slug: elixir.slug }, props: { elixir } }));
 }
 
-interface Props { preparado: CollectionEntry<"preparados"> }
-const { preparado } = Astro.props;
-const d = preparado.data;
-const { Content } = await preparado.render();
+interface Props { elixir: CollectionEntry<"elixires"> }
+const { elixir } = Astro.props;
+const d = elixir.data;
+const { Content } = await elixir.render();
 ---
 
-<BaseLayout titulo={d.nombre} descripcion={d.momento}>
+<BaseLayout titulo={`Elixir ${d.nombre}`} descripcion={d.bajada}>
   {d.borrador && <p class="borrador">Borrador: este texto está pendiente de revisión.</p>}
   <div class="ficha">
-    <div>
-      {d.imagen ? <img src={d.imagen} alt={d.alt ?? d.nombre} /> : <div class="sin-foto">{d.nombre}</div>}
+    <div class="foto">
+      {d.imagen ? <img src={d.imagen} alt={d.alt ?? `Elixir ${d.nombre}`} /> : <Etiqueta nombre={d.nombre} acuarela={d.acuarela} flores={d.flores} grande />}
     </div>
     <div>
-      <h1>{d.nombre}</h1>
-      <p class="momento">{d.momento}</p>
-      {d.afirmacion && <p class="afirmacion">“{d.afirmacion}”</p>}
-      <p><strong>Flores:</strong> {d.flores.join(" · ")}</p>
-      <p><strong>Presentación:</strong> {d.presentacion}</p>
+      <p class="categoria"><a href={`/tienda/#${d.categoria}`}>{CATEGORIAS[d.categoria]}</a> · {d.momento}</p>
+      <h1>Elixir {d.nombre}</h1>
+      <p class="bajada">{d.bajada}</p>
       <p><Precio precio={d.precio} /></p>
       {
         d.mercadopago ? (
@@ -36,6 +38,13 @@ const { Content } = await preparado.render();
         )
       }
       <div class="texto"><Content /></div>
+      {d.intencion && <p class="intencion">“{d.intencion}”</p>}
+      <h2>Flores que contiene</h2>
+      <ul class="flores">
+        {d.flores.map((f) => { const a = asociacion(f); return <li>{a ? <><strong>{f}:</strong> {a}</> : f}</li>; })}
+      </ul>
+      {d.nota && <p class="nota">{d.nota}</p>}
+      <ModoDeUso />
       <Aviso />
     </div>
   </div>
@@ -43,11 +52,16 @@ const { Content } = await preparado.render();
 
 <style>
   .ficha { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 800px) { .ficha { grid-template-columns: 1fr 1.1fr; } }
-  .ficha img, .sin-foto { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
-  .sin-foto { display: grid; place-items: center; background: linear-gradient(135deg, #efe6f5, #e8f0e4); font-family: var(--serif); font-size: 2rem; color: var(--tinta-suave); }
-  h1 { margin-top: 0; font-size: 2.4rem; }
-  .momento { font-size: 1.15rem; color: var(--tinta-suave); }
-  .afirmacion { font-family: var(--serif); font-style: italic; color: var(--lavanda); font-size: 1.15rem; }
-  .texto { margin: 2rem 0 1.5rem; }
+  @media (min-width: 800px) { .ficha { grid-template-columns: 1fr 1.15fr; } .foto { position: sticky; top: 1.5rem; align-self: start; } }
+  .foto img, .foto :global(.etiqueta) { border-radius: 12px; border: 1px solid var(--borde); }
+  .categoria { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); font-weight: 600; margin: 0; }
+  .categoria a { color: inherit; text-decoration: none; }
+  h1 { margin: 0.3rem 0 0.4rem; font-size: 2.3rem; }
+  h2 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
+  .bajada { font-size: 1.15rem; color: var(--tinta-suave); }
+  .intencion { font-family: var(--serif); font-style: italic; color: var(--lavanda); font-size: 1.2rem; }
+  .texto { margin: 1.8rem 0 0.5rem; }
+  .flores { padding-left: 1.1rem; }
+  .flores li { margin-bottom: 0.3rem; }
+  .nota { background: var(--papel); border: 1px solid var(--borde); padding: 0.7rem 1rem; border-radius: 6px; }
 </style>

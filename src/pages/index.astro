@@ -1,10 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TarjetaPreparado from "../components/TarjetaPreparado.astro";
+import TarjetaElixir from "../components/TarjetaElixir.astro";
 import { SITIO } from "../config/sitio";
 
-const destacados = (await getCollection("preparados", ({ data }) => data.destacado)).sort(
+const destacados = (await getCollection("elixires", ({ data }) => data.destacado)).sort(
   (a, b) => a.data.orden - b.data.orden,
 );
 ---
@@ -13,30 +13,30 @@ const destacados = (await getCollection("preparados", ({ data }) => data.destaca
   <section class="portada">
     <h1>{SITIO.bajada}</h1>
     <p>
-      Preparados florales hechos a mano, pensados para los momentos que todos atravesamos: dormir con la mente
-      inquieta, rendir un examen, recibir una noticia difícil.
+      Elixires florales hechos a mano en Argentina, pensados para los momentos que todos atravesamos: desconectar a la
+      noche, rendir un examen, empezar algo nuevo.
     </p>
-    <p><a class="boton" href="/tienda/">Ver preparados</a> <a class="boton secundario" href="/como-elegir/">Cómo elegir</a></p>
+    <p><a class="boton" href="/tienda/">Ver elixires</a> <a class="boton secundario" href="/como-elegir/">Cómo elegir</a></p>
   </section>
 
   <section>
     <h2>Qué son las Flores de Bach</h2>
     <p>
-      Son 38 esencias florales que el médico inglés Edward Bach reunió en la década de 1930. Cada una se relaciona con
-      un estado emocional, como el miedo, la impaciencia o la preocupación, y se combinan según lo que cada persona
-      está viviendo.
+      Son 38 esencias florales que el médico inglés Edward Bach reunió en la década de 1930. Según su sistema, cada una
+      se asocia a un estado emocional, como el miedo, la impaciencia o la preocupación, y se combinan según lo que cada
+      persona está viviendo.
     </p>
   </section>
 
   <section>
-    <h2>Preparados destacados</h2>
-    <div class="grilla">{destacados.map((p) => <TarjetaPreparado preparado={p} />)}</div>
+    <h2>Elixires destacados</h2>
+    <div class="grilla">{destacados.map((p) => <TarjetaElixir elixir={p} />)}</div>
   </section>
 
   <section>
     <h2>Cómo comprar</h2>
     <ol>
-      <li>Elegí tu preparado en la <a href="/tienda/">tienda</a>.</li>
+      <li>Elegí tu elixir en la <a href="/tienda/">tienda</a>.</li>
       <li>Pagá de forma segura con Mercado Pago.</li>
       <li>Coordinamos el envío o el retiro.</li>
     </ol>
