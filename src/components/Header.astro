@@ -5,7 +5,7 @@ const actual = Astro.url.pathname;
 
 <header>
   <div class="contenedor barra">
-    <a class="marca" href="/">{SITIO.nombre}</a>
+    <a class="marca" href="/"><img src="/img/logo-emoflora.svg" alt="" width="40" height="40" /><span>{SITIO.nombre}</span></a>
     <nav>
       {
         MENU.map((item) => (
@@ -26,7 +26,8 @@ const actual = Astro.url.pathname;
 <style>
   header { background: var(--papel); border-bottom: 1px solid var(--borde); }
   .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; padding-bottom: 1rem; }
-  .marca { font-family: var(--serif); font-size: 1.6rem; color: var(--tinta); text-decoration: none; }
+  .marca { display: flex; align-items: center; gap: 0.55rem; font-family: var(--serif); font-size: 1.6rem; color: var(--tinta); text-decoration: none; }
+  .marca img { width: 40px; height: 40px; }
   nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
   nav a { color: var(--tinta-suave); text-decoration: none; }
   nav a:hover, nav a[aria-current="page"] { color: var(--lavanda); text-decoration: underline; text-underline-offset: 4px; }
