@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Aviso from "../components/Aviso.astro";
+import Filosofia from "../components/Filosofia.astro";
 import ModoDeUso from "../components/ModoDeUso.astro";
 import { getCollection } from "astro:content";
 import { MOMENTOS } from "../content/config";
@@ -11,6 +12,7 @@ const elixires = (await getCollection("elixires")).sort((a, b) => a.data.orden -
 <BaseLayout titulo="Cómo elegir y usar" descripcion="Guía para elegir un elixir floral según el momento que estás viviendo.">
   <p class="borrador">Borrador: texto pendiente de revisión por Ivi.</p>
   <h1>Cómo elegir y usar</h1>
+  <Filosofia />
 
   <h2>Según el momento</h2>
   {

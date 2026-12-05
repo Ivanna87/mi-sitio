@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Filosofia from "../components/Filosofia.astro";
 import TarjetaElixir from "../components/TarjetaElixir.astro";
 import { SITIO } from "../config/sitio";
 
@@ -29,6 +30,7 @@ const destacados = (await getCollection("elixires", ({ data }) => data.destacado
       se asocia a un estado emocional, como el miedo, la impaciencia o la preocupación, y se combinan según lo que cada
       persona está viviendo.
     </p>
+    <Filosofia />
   </section>
 
   <section>

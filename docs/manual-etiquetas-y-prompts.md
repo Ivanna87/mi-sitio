@@ -15,16 +15,23 @@ Basado en el manual de diseño de Ivi y en la [guía de marca](https://claude.ai
 ```text
 MODO DE USO:
 Tomar 4 gotas directamente debajo de la lengua, 4 veces al día, o según la indicación de tu terapeuta floral. Evitar que el gotero toque la boca.
-Consultá a un profesional si estás embarazada, en período de lactancia, tomás medicación o es para un niño.
+Consultá con un profesional si estás embarazada, en período de lactancia, tomás medicación o es para un niño. También se pueden usar en animales y plantas.
 
 CONSERVACIÓN:
-Mantener en un lugar fresco, lejos de la luz solar directa.
+Mantener en un lugar fresco y lejos de la luz solar directa.
 
 [MARCA]
-Hecho a mano en Argentina con esencias originales.
+Hecho a mano en Argentina con tinturas madre, agua y coñac como conservante.
+Para embarazadas se prepara sin alcohol.
 Contenido neto: 30 ml
 Producto de bienestar basado en el sistema del Dr. Edward Bach. No es un medicamento.
 ```
+
+## Mirada de la marca
+
+Para usar en Inicio, Cómo elegir, Sobre mí y redes (redactado en lenguaje de tradición, sin prometer resultados):
+
+> Según la mirada del Dr. Bach, las flores no buscan solo que te sientas mejor por un momento. Invitan a un camino de autoconocimiento y transformación personal, que empieza en vos y después se nota en tus vínculos con los demás.
 
 ## Prompt por elixir
 
