@@ -1,0 +1,22 @@
+---
+import { SITIO } from "../config/sitio";
+const anio = new Date().getFullYear();
+---
+
+<footer>
+  <div class="contenedor">
+    <p class="aviso-pie">{SITIO.aviso}</p>
+    <p>
+      © {anio} {SITIO.nombre} ·
+      <a href="/aviso-legal/">Aviso legal</a> ·
+      <a href="/contacto/">Contacto</a>
+      {SITIO.instagram && <> · <a href={SITIO.instagram} rel="noopener">Instagram</a></>}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--tinta); color: #e9e1d6; padding: 2rem 0; font-size: 0.92rem; }
+  footer a { color: #e9e1d6; }
+  .aviso-pie { max-width: 60ch; opacity: 0.9; }
+</style>

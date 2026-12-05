@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Precio from "./Precio.astro";
+interface Props { preparado: CollectionEntry<"preparados"> }
+const { preparado } = Astro.props;
+const d = preparado.data;
+---
+
+<article class="tarjeta">
+  <a href={`/tienda/${preparado.slug}/`}>
+    {d.imagen ? <img src={d.imagen} alt={d.alt ?? d.nombre} loading="lazy" /> : <div class="sin-foto">{d.nombre}</div>}
+  </a>
+  <div class="cuerpo">
+    <h3><a href={`/tienda/${preparado.slug}/`}>{d.nombre}</a></h3>
+    <p>{d.momento}</p>
+    <Precio precio={d.precio} />
+  </div>
+</article>
+
+<style>
+  .tarjeta { background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .tarjeta a { text-decoration: none; }
+  .tarjeta img, .sin-foto { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; }
+  .sin-foto { display: grid; place-items: center; background: linear-gradient(135deg, #efe6f5, #e8f0e4); font-family: var(--serif); font-size: 1.5rem; color: var(--tinta-suave); }
+  .cuerpo { padding: 1rem 1.2rem 1.3rem; }
+  h3 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+  h3 a { color: var(--tinta); text-decoration: none; }
+  p { margin: 0 0 0.6rem; color: var(--tinta-suave); }
+</style>

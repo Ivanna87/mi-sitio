@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Aviso from "../components/Aviso.astro";
+---
+
+<BaseLayout titulo="Cómo elegir y usar" descripcion="Guía para elegir un preparado de Flores de Bach según el momento que estás viviendo.">
+  <p class="borrador">Borrador: texto pendiente de revisión por Ivi.</p>
+  <h1>Cómo elegir y usar</h1>
+
+  <h2>Según el momento</h2>
+  <table>
+    <thead><tr><th>Si estás viviendo…</th><th>Preparado</th></tr></thead>
+    <tbody>
+      <tr><td>Noches con la mente inquieta</td><td><a href="/tienda/dulces-suenos/">Dulces Sueños</a></td></tr>
+      <tr><td>Exámenes, estudio o hablar en público</td><td><a href="/tienda/luz-interior/">Luz Interior</a></td></tr>
+      <tr><td>Un susto, una mala noticia o nervios del momento</td><td><a href="/tienda/rescate-emocional/">Rescate Emocional</a></td></tr>
+      <tr><td>Algo más personal o que no encaja en lo anterior</td><td><a href="/tienda/formula-personalizada/">Fórmula personalizada</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Modo de uso</h2>
+  <p>Pendiente: cantidad de gotas, frecuencia, cuánto dura un frasco.</p>
+
+  <h2>Conservación</h2>
+  <p>Pendiente: dónde guardarlo y cuánto dura una vez abierto.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <p>Pendiente: por ejemplo, si se puede usar en niños, durante el embarazo o junto con otros tratamientos.</p>
+
+  <Aviso />
+</BaseLayout>
+
+<style>
+  table { border-collapse: collapse; width: 100%; max-width: 44rem; background: var(--papel); }
+  th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--borde); }
+</style>

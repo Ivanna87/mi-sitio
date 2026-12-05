@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITIO } from "../config/sitio";
+---
+
+<BaseLayout titulo="Contacto">
+  <h1>Contacto</h1>
+  <p>¿Tenés dudas sobre qué preparado elegir o querés una fórmula personalizada? Escribime.</p>
+  <ul>
+    {SITIO.instagram && <li>Instagram: <a href={SITIO.instagram} rel="noopener">@floresdebach.velisa</a></li>}
+    {SITIO.whatsapp ? <li><a href={SITIO.whatsapp} rel="noopener">WhatsApp</a></li> : <li>WhatsApp: pendiente</li>}
+    {SITIO.email ? <li>Correo: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li> : <li>Correo: pendiente</li>}
+  </ul>
+</BaseLayout>

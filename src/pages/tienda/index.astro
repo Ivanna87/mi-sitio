@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TarjetaPreparado from "../../components/TarjetaPreparado.astro";
+
+const preparados = (await getCollection("preparados")).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<BaseLayout titulo="Tienda" descripcion="Preparados de Flores de Bach para acompañar distintos momentos emocionales.">
+  <h1>Tienda</h1>
+  <p>Cada preparado combina varias flores pensadas para un momento en particular. Si no sabés cuál elegir, mirá la <a href="/como-elegir/">guía</a> o escribime.</p>
+  <div class="grilla">{preparados.map((p) => <TarjetaPreparado preparado={p} />)}</div>
+</BaseLayout>

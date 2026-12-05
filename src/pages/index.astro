@@ -1,19 +1,51 @@
 ---
-const pageTitle = "Astro";
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TarjetaPreparado from "../components/TarjetaPreparado.astro";
+import { SITIO } from "../config/sitio";
+
+const destacados = (await getCollection("preparados", ({ data }) => data.destacado)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-        <title>{pageTitle}</title>
-	</head>
-	<body>
-		<a href="/">Inicio</a>
-		<a href="/about/">Sobre mi</a>
-		<a href="/blog/">Blog</a>
-		<h1>{pageTitle}</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="portada">
+    <h1>{SITIO.bajada}</h1>
+    <p>
+      Preparados florales hechos a mano, pensados para los momentos que todos atravesamos: dormir con la mente
+      inquieta, rendir un examen, recibir una noticia difícil.
+    </p>
+    <p><a class="boton" href="/tienda/">Ver preparados</a> <a class="boton secundario" href="/como-elegir/">Cómo elegir</a></p>
+  </section>
+
+  <section>
+    <h2>Qué son las Flores de Bach</h2>
+    <p>
+      Son 38 esencias florales que el médico inglés Edward Bach reunió en la década de 1930. Cada una se relaciona con
+      un estado emocional, como el miedo, la impaciencia o la preocupación, y se combinan según lo que cada persona
+      está viviendo.
+    </p>
+  </section>
+
+  <section>
+    <h2>Preparados destacados</h2>
+    <div class="grilla">{destacados.map((p) => <TarjetaPreparado preparado={p} />)}</div>
+  </section>
+
+  <section>
+    <h2>Cómo comprar</h2>
+    <ol>
+      <li>Elegí tu preparado en la <a href="/tienda/">tienda</a>.</li>
+      <li>Pagá de forma segura con Mercado Pago.</li>
+      <li>Coordinamos el envío o el retiro.</li>
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .portada { padding: 2rem 0 1rem; max-width: 46rem; }
+  .portada h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  .portada p { font-size: 1.1rem; color: var(--tinta-suave); }
+  section + section { margin-top: 3rem; }
+</style>

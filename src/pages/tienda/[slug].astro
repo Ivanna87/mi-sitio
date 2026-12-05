@@ -1,0 +1,53 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Aviso from "../../components/Aviso.astro";
+import Precio from "../../components/Precio.astro";
+
+export async function getStaticPaths() {
+  const preparados = await getCollection("preparados");
+  return preparados.map((preparado) => ({ params: { slug: preparado.slug }, props: { preparado } }));
+}
+
+interface Props { preparado: CollectionEntry<"preparados"> }
+const { preparado } = Astro.props;
+const d = preparado.data;
+const { Content } = await preparado.render();
+---
+
+<BaseLayout titulo={d.nombre} descripcion={d.momento}>
+  {d.borrador && <p class="borrador">Borrador: este texto está pendiente de revisión.</p>}
+  <div class="ficha">
+    <div>
+      {d.imagen ? <img src={d.imagen} alt={d.alt ?? d.nombre} /> : <div class="sin-foto">{d.nombre}</div>}
+    </div>
+    <div>
+      <h1>{d.nombre}</h1>
+      <p class="momento">{d.momento}</p>
+      {d.afirmacion && <p class="afirmacion">“{d.afirmacion}”</p>}
+      <p><strong>Flores:</strong> {d.flores.join(" · ")}</p>
+      <p><strong>Presentación:</strong> {d.presentacion}</p>
+      <p><Precio precio={d.precio} /></p>
+      {
+        d.mercadopago ? (
+          <a class="boton" href={d.mercadopago} rel="noopener">Comprar con Mercado Pago</a>
+        ) : (
+          <a class="boton secundario" href="/contacto/">Consultar disponibilidad</a>
+        )
+      }
+      <div class="texto"><Content /></div>
+      <Aviso />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .ficha { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .ficha { grid-template-columns: 1fr 1.1fr; } }
+  .ficha img, .sin-foto { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+  .sin-foto { display: grid; place-items: center; background: linear-gradient(135deg, #efe6f5, #e8f0e4); font-family: var(--serif); font-size: 2rem; color: var(--tinta-suave); }
+  h1 { margin-top: 0; font-size: 2.4rem; }
+  .momento { font-size: 1.15rem; color: var(--tinta-suave); }
+  .afirmacion { font-family: var(--serif); font-style: italic; color: var(--lavanda); font-size: 1.15rem; }
+  .texto { margin: 2rem 0 1.5rem; }
+</style>
