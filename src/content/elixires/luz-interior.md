@@ -8,6 +8,8 @@ intencion: "Confío en mí, mi mente está clara"
 acuarela: ["#F2DFA0", "#E2B878"]
 ilustracion: "pequeñas flores doradas alrededor de un rayo de luz"
 orden: 15
+imagen: "/img/elixires/luz-interior.jpg"
+alt: "Etiqueta del elixir con flores amarillas de Mimulus, ramas de Larch y flores blancas sobre acuarela dorada"
 ---
 
 Luz Interior invita a una pausa para reconectar con vos antes de un desafío: una presentación, una entrevista, hablar frente a otros. Reúne siete flores que tradicionalmente se asocian a la confianza, los miedos concretos y el cansancio mental.
