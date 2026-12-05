@@ -1,0 +1,30 @@
+---
+// Vista provisoria de la etiqueta mientras no haya foto: fondo blanco suave,
+// una mancha de acuarela con los colores del elixir, nombre en Playfair Display.
+interface Props { nombre: string; acuarela: string[]; flores?: string[]; grande?: boolean }
+const { nombre, acuarela, flores = [], grande = false } = Astro.props;
+const [c1, c2 = c1, c3 = c2] = acuarela;
+---
+
+<div class:list={["etiqueta", { grande }]} style={`--c1:${c1};--c2:${c2};--c3:${c3}`}>
+  <div class="mancha" aria-hidden="true"></div>
+  <div class="texto">
+    <span class="linea">Elixir</span>
+    <span class="nombre">{nombre}</span>
+    {grande && flores.length > 0 && <span class="flores">{flores.join(" + ")}</span>}
+    <span class="ml">30 ml</span>
+  </div>
+</div>
+
+<style>
+  .etiqueta { position: relative; aspect-ratio: 1 / 1; width: 100%; background: #fdfcf9; overflow: hidden; display: grid; place-items: center; text-align: center; }
+  .mancha { position: absolute; inset: 18% 14%; border-radius: 47% 53% 42% 58% / 55% 45% 55% 45%;
+    background: radial-gradient(circle at 35% 40%, var(--c1) 0%, transparent 62%), radial-gradient(circle at 65% 60%, var(--c2) 0%, transparent 60%), radial-gradient(circle at 50% 50%, var(--c3) 0%, transparent 70%);
+    opacity: 0.55; filter: blur(6px); }
+  .texto { position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 0 12%; }
+  .linea { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--tinta-suave); }
+  .nombre { font-family: var(--serif); font-size: 1.7rem; line-height: 1.15; color: var(--tinta); }
+  .flores { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--tinta-suave); margin-top: 0.4rem; }
+  .ml { font-family: var(--sans); font-size: 0.75rem; color: var(--tinta-suave); margin-top: 0.4rem; }
+  .grande .nombre { font-size: 2.6rem; }
+</style>

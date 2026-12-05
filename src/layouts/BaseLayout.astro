@@ -1,0 +1,39 @@
+---
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/600.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITIO } from "../config/sitio";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+const { titulo, descripcion = SITIO.bajada } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${SITIO.nombre}` : `${SITIO.nombre} | ${SITIO.bajada}`;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content={descripcion} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{tituloCompleto}</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div class="contenedor">
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

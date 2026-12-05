@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Aviso from "../components/Aviso.astro";
+import Filosofia from "../components/Filosofia.astro";
+import ModoDeUso from "../components/ModoDeUso.astro";
+import { getCollection } from "astro:content";
+import { MOMENTOS } from "../content/config";
+
+const elixires = (await getCollection("elixires")).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<BaseLayout titulo="Cómo elegir y usar" descripcion="Guía para elegir un elixir floral según el momento que estás viviendo.">
+  <p class="borrador">Borrador: texto pendiente de revisión por Ivi.</p>
+  <h1>Cómo elegir y usar</h1>
+  <Filosofia />
+
+  <h2>Según el momento</h2>
+  {
+    MOMENTOS.map((m) => {
+      const lista = elixires.filter((e) => e.data.momento === m);
+      return lista.length > 0 && (
+        <section>
+          <h3>{m}</h3>
+          <ul>{lista.map((e) => <li><a href={`/tienda/${e.slug}/`}>Elixir {e.data.nombre}</a>: {e.data.bajada.charAt(0).toLowerCase() + e.data.bajada.slice(1)}.</li>)}</ul>
+        </section>
+      );
+    })
+  }
+
+  <ModoDeUso />
+
+  <h2>Preguntas frecuentes</h2>
+  <p>Pendiente: por ejemplo, si se puede usar en niños, durante el embarazo o junto con otros tratamientos.</p>
+
+  <Aviso />
+</BaseLayout>
+

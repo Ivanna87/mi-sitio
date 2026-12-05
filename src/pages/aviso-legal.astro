@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITIO } from "../config/sitio";
+---
+
+<BaseLayout titulo="Aviso legal">
+  <p class="borrador">Borrador: conviene que lo revise un profesional antes de vender.</p>
+  <h1>Aviso legal</h1>
+  <h2>Sobre la terapia floral</h2>
+  <p>{SITIO.aviso} Si estás atravesando un problema de salud física o mental, consultá con un profesional de la salud.</p>
+  <h2>Compras y pagos</h2>
+  <p>Los pagos se procesan a través de Mercado Pago. Pendiente: envíos, plazos, cambios y devoluciones.</p>
+  <h2>Privacidad</h2>
+  <p>
+    El cuestionario de la fórmula personalizada pide datos de contacto e información sobre tu bienestar emocional.
+    Se usan solo para preparar tu fórmula, no se comparten con terceros y podés pedir que se borren en cualquier
+    momento escribiendo a Contacto. Por ser datos sensibles, se piden con tu consentimiento expreso, según la Ley
+    25.326 de Protección de Datos Personales.
+  </p>
+  <p>Pendiente: qué datos se piden al comprar y dónde se guardan las respuestas.</p>
+</BaseLayout>

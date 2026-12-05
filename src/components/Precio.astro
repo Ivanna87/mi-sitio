@@ -1,0 +1,11 @@
+---
+interface Props { precio?: number }
+const { precio } = Astro.props;
+const formato = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+---
+
+<strong class="precio">{precio ? formato.format(precio) : "Precio a consultar"}</strong>
+
+<style>
+  .precio { color: var(--ambar); font-size: 1.05rem; }
+</style>

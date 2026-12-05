@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITIO } from "../config/sitio";
+---
+
+<BaseLayout titulo="Sobre mí">
+  <p class="borrador">Borrador: completar con tu historia, formación y foto.</p>
+  <h1>Sobre mí</h1>
+  <p>Soy Ivi, terapeuta floral. Detrás de {SITIO.nombre} hay [contar cómo llegaste a las Flores de Bach].</p>
+  <h2>Formación</h2>
+  <p>Completé los niveles I, II y III del Curso Nacional del Sistema de Flores de Bach (Córdoba, 2023).</p>
+  <figure class="certificado">
+    <img src="/img/certificado-terapeuta-floral.jpg" alt="Certificado del Curso Nacional en Flores de Bach, niveles I, II y III, Córdoba 2023" loading="lazy" />
+    <figcaption>Certificado del Curso Nacional en Flores de Bach. Por privacidad, el DNI y las firmas están difuminados.</figcaption>
+  </figure>
+  <p>[Por qué preparo cada fórmula a mano y qué querés que sienta quien la recibe.]</p>
+</BaseLayout>
+
+<style>
+  .certificado { margin: 1.5rem 0; max-width: 40rem; }
+  .certificado img { border-radius: 8px; border: 1px solid var(--borde); box-shadow: 0 6px 20px rgba(59, 42, 34, 0.08); }
+  .certificado figcaption { font-size: 0.88rem; color: var(--tinta-suave); margin-top: 0.5rem; }
+</style>

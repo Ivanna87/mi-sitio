@@ -1,19 +1,58 @@
 ---
-const pageTitle = "Astro";
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Filosofia from "../components/Filosofia.astro";
+import TarjetaElixir from "../components/TarjetaElixir.astro";
+import { SITIO } from "../config/sitio";
+
+const destacados = (await getCollection("elixires", ({ data }) => data.destacado)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-        <title>{pageTitle}</title>
-	</head>
-	<body>
-		<a href="/">Inicio</a>
-		<a href="/about/">Sobre mi</a>
-		<a href="/blog/">Blog</a>
-		<h1>{pageTitle}</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="portada">
+    <div>
+    <h1>{SITIO.bajada}</h1>
+    <p>
+      Elixires florales hechos a mano en Argentina, pensados para los momentos que todos atravesamos: desconectar a la
+      noche, rendir un examen, empezar algo nuevo.
+    </p>
+    <p><a class="boton" href="/tienda/">Ver elixires</a> <a class="boton secundario" href="/como-elegir/">Cómo elegir</a></p>
+    </div>
+    <img src="/img/portada-frascos.jpg" alt="Tres frascos gotero de vidrio ámbar entre hojas verdes" />
+  </section>
+
+  <section>
+    <h2>Qué son las Flores de Bach</h2>
+    <p>
+      Son 38 esencias florales que el médico inglés Edward Bach reunió en la década de 1930. Según su sistema, cada una
+      se asocia a un estado emocional, como el miedo, la impaciencia o la preocupación, y se combinan según lo que cada
+      persona está viviendo.
+    </p>
+    <Filosofia />
+  </section>
+
+  <section>
+    <h2>Elixires destacados</h2>
+    <div class="grilla">{destacados.map((p) => <TarjetaElixir elixir={p} />)}</div>
+  </section>
+
+  <section>
+    <h2>Cómo comprar</h2>
+    <ol>
+      <li>Elegí tu elixir en la <a href="/tienda/">tienda</a>.</li>
+      <li>Pagá de forma segura con Mercado Pago.</li>
+      <li>Coordinamos el envío o el retiro.</li>
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .portada { padding: 2rem 0 1rem; display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 800px) { .portada { grid-template-columns: 1.2fr 1fr; } }
+  .portada img { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+  .portada h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  .portada p { font-size: 1.1rem; color: var(--tinta-suave); }
+  section + section { margin-top: 3rem; }
+</style>

@@ -1,0 +1,68 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Aviso from "../../components/Aviso.astro";
+import Precio from "../../components/Precio.astro";
+import Etiqueta from "../../components/Etiqueta.astro";
+import ModoDeUso from "../../components/ModoDeUso.astro";
+import { asociacion } from "../../data/flores";
+import { CATEGORIAS } from "../../content/config";
+
+export async function getStaticPaths() {
+  const elixires = await getCollection("elixires");
+  return elixires.map((elixir) => ({ params: { slug: elixir.slug }, props: { elixir } }));
+}
+
+interface Props { elixir: CollectionEntry<"elixires"> }
+const { elixir } = Astro.props;
+const d = elixir.data;
+const { Content } = await elixir.render();
+---
+
+<BaseLayout titulo={`Elixir ${d.nombre}`} descripcion={d.bajada}>
+  {d.borrador && <p class="borrador">Borrador: este texto está pendiente de revisión.</p>}
+  <div class="ficha">
+    <div class="foto">
+      {d.imagen ? <img src={d.imagen} alt={d.alt ?? `Elixir ${d.nombre}`} /> : <Etiqueta nombre={d.nombre} acuarela={d.acuarela} flores={d.flores} grande />}
+    </div>
+    <div>
+      <p class="categoria"><a href={`/tienda/#${d.categoria}`}>{CATEGORIAS[d.categoria]}</a> · {d.momento}</p>
+      <h1>Elixir {d.nombre}</h1>
+      <p class="bajada">{d.bajada}</p>
+      <p><Precio precio={d.precio} /></p>
+      {elixir.slug === "formula-personalizada" && <p><a class="boton" href="/consulta/">Completar el cuestionario</a></p>}
+      {
+        d.mercadopago ? (
+          <a class="boton" href={d.mercadopago} rel="noopener">Comprar con Mercado Pago</a>
+        ) : (
+          <a class="boton secundario" href="/contacto/">Consultar disponibilidad</a>
+        )
+      }
+      <div class="texto"><Content /></div>
+      {d.intencion && <p class="intencion">“{d.intencion}”</p>}
+      <h2>Flores que contiene</h2>
+      <ul class="flores">
+        {d.flores.map((f) => { const a = asociacion(f); return <li>{a ? <><strong>{f}:</strong> {a}</> : f}</li>; })}
+      </ul>
+      {d.nota && <p class="nota">{d.nota}</p>}
+      <ModoDeUso />
+      <Aviso />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .ficha { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .ficha { grid-template-columns: 1fr 1.15fr; } .foto { position: sticky; top: 1.5rem; align-self: start; } }
+  .foto img, .foto :global(.etiqueta) { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--borde); }
+  .categoria { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); font-weight: 600; margin: 0; }
+  .categoria a { color: inherit; text-decoration: none; }
+  h1 { margin: 0.3rem 0 0.4rem; font-size: 2.3rem; }
+  h2 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
+  .bajada { font-size: 1.15rem; color: var(--tinta-suave); }
+  .intencion { font-family: var(--serif); font-style: italic; color: var(--lavanda); font-size: 1.2rem; }
+  .texto { margin: 1.8rem 0 0.5rem; }
+  .flores { padding-left: 1.1rem; }
+  .flores li { margin-bottom: 0.3rem; }
+  .nota { background: var(--papel); border: 1px solid var(--borde); padding: 0.7rem 1rem; border-radius: 6px; }
+</style>
