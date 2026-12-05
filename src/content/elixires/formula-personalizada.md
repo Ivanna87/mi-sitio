@@ -9,6 +9,8 @@ ilustracion: "un ramo pequeño de flores variadas"
 orden: 16
 ---
 
-Cada persona vive sus emociones a su manera. En una consulta conversamos sobre tu momento actual y preparo una fórmula con las flores que mejor te acompañen.
+Cada persona vive sus emociones a su manera. Por eso, antes de prepararla, te pido que completes un [cuestionario](/consulta/) para contarme cómo estás.
+
+Con tus respuestas elijo las flores que mejor te acompañen en este momento y, si hace falta, coordinamos una charla.
 
 Pendiente de confirmar por Ivi: duración y modalidad de la consulta, y si el precio incluye el preparado.

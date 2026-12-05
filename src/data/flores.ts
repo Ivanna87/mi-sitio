@@ -1,6 +1,17 @@
 // Asociación tradicional de cada flor según el sistema del Dr. Bach.
 // Se muestra en las fichas en lenguaje de tradición ("se asocia a…").
 export const FLORES: Record<string, string> = {
+  Beech: "la crítica y la intolerancia hacia los demás",
+  Centaury: "la dificultad para decir que no",
+  Chicory: "el amor que necesita control y atención",
+  Heather: "la necesidad de hablar todo el tiempo de lo que nos pasa",
+  Holly: "el enojo, los celos y la desconfianza",
+  Mustard: "la tristeza que llega y se va sin causa aparente",
+  Oak: "el esfuerzo que sigue aunque el cuerpo pida parar",
+  "Red Chestnut": "la preocupación por las personas que queremos",
+  "Sweet Chestnut": "la angustia de sentir que no se puede más",
+  "Wild Oat": "la búsqueda del propio camino",
+  Willow: "el resentimiento y la sensación de injusticia",
   Agrimony: "la inquietud que se esconde detrás de un \"estoy bien\"",
   Aspen: "los miedos vagos, sin una causa clara",
   Cerato: "la confianza en el propio criterio",

@@ -1,0 +1,17 @@
+---
+interface Props { id?: string; oculto?: boolean }
+const { id, oculto = false } = Astro.props;
+---
+
+<aside class="ayuda" id={id} hidden={oculto} role="note">
+  <strong>Si sentís que no podés más o pensás en hacerte daño, no esperes a la fórmula.</strong>
+  Hablá ahora con alguien: Centro de Asistencia al Suicida <a href="tel:08003451435">0800 345 1435</a>,
+  Línea de Salud Mental del Ministerio de Salud <a href="tel:08009990091">0800 999 0091</a>, o
+  <a href="tel:911">911</a> ante una emergencia.
+</aside>
+
+<style>
+  .ayuda { background: #fbebeb; border-left: 4px solid #c0504d; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 0.95rem; margin: 1rem 0; }
+  .ayuda strong { display: block; margin-bottom: 0.2rem; }
+  .ayuda a { color: #8a2c2a; font-weight: 600; }
+</style>

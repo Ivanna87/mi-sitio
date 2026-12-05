@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Aviso from "../components/Aviso.astro";
+import LineasDeAyuda from "../components/LineasDeAyuda.astro";
+import { GRUPOS, CUERPO } from "../data/cuestionario";
+import { SITIO } from "../config/sitio";
+
+const modo = SITIO.formulario ? "formspree" : SITIO.whatsapp ? "whatsapp" : "";
+---
+
+<BaseLayout titulo="Cuestionario para tu fórmula personalizada" descripcion="Contame cómo estás para preparar una fórmula floral a tu medida.">
+  <div class="cuestionario">
+    <h1>Cuestionario para tu fórmula personalizada</h1>
+    <p class="intro">
+      Antes de preparar tu fórmula, me gustaría conocerte un poco. No hay respuestas correctas: marcá lo que sentís
+      en las últimas semanas. Te lleva unos 10 minutos y todo lo que escribas queda entre vos y yo.
+    </p>
+    <p class="aviso">Este cuestionario no es un diagnóstico y no reemplaza la consulta con un profesional de la salud.</p>
+
+    <form id="cuestionario" method="POST" action={SITIO.formulario || undefined} data-modo={modo} data-whatsapp={SITIO.whatsapp}>
+      <input type="hidden" name="_subject" value={`Cuestionario de fórmula personalizada - ${SITIO.nombre}`} />
+      <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <fieldset>
+        <legend>1. Sobre vos</legend>
+        <label>Nombre y apellido <input name="Nombre" required autocomplete="name" /></label>
+        <div class="fila">
+          <label>Edad <input name="Edad" type="number" min="1" max="120" required inputmode="numeric" /></label>
+          <label>¿Para quién es la fórmula?
+            <select name="Para quién" id="para-quien" required>
+              <option value="">Elegí una opción</option>
+              <option>Para mí</option>
+              <option>Para un hijo, hija o menor a mi cargo</option>
+              <option>Para otra persona adulta</option>
+            </select>
+          </label>
+        </div>
+        <p class="nota" id="nota-menor" hidden>Si es para un chico o una chica, completá el cuestionario pensando en cómo lo ves, y consultá con su pediatra antes de empezar la fórmula.</p>
+        <div class="fila">
+          <label>Correo electrónico <input name="email" type="email" required autocomplete="email" /></label>
+          <label>WhatsApp (opcional) <input name="WhatsApp" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label>¿Qué te trae a buscar el acompañamiento de las Flores de Bach en este momento?
+          <textarea name="Motivo" rows="4" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Cuidados</legend>
+        <p class="ayuda-campo">Estas preguntas son para preparar la fórmula de forma segura.</p>
+        <label>¿Estás en algún tratamiento médico o psicológico, o tomás alguna medicación? ¿Cuál?
+          <textarea name="Tratamientos y medicación" rows="2"></textarea>
+        </label>
+        <div class="opciones">
+          <label class="check"><input type="checkbox" name="Cuidados" value="Embarazo o lactancia" /> Estoy embarazada o en período de lactancia.</label>
+          <label class="check"><input type="checkbox" name="Cuidados" value="Prefiere evitar el alcohol" /> Prefiero evitar el alcohol.</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Cómo te sentís</legend>
+        <p class="ayuda-campo">Marcá las frases con las que te identificás en las últimas semanas. Podés marcar todas las que quieras.</p>
+        {
+          GRUPOS.map((g, i) => (
+            <div class="grupo">
+              <h3>{g.titulo}</h3>
+              {g.afirmaciones.map((a) => (
+                <label class="check">
+                  <input type="checkbox" name={`Grupo ${i + 1}: ${g.titulo}`} value={`${a.flor}: ${a.texto}`} data-alerta={a.alerta ? "si" : undefined} />
+                  {a.texto}
+                </label>
+              ))}
+            </div>
+          ))
+        }
+        <LineasDeAyuda id="alerta" oculto />
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Cómo lo vive tu cuerpo</legend>
+        <p class="ayuda-campo">A veces las emociones también se sienten en el cuerpo. Si te pasa algo de esto seguido, marcalo. Ante cualquier síntoma físico, consultá con tu médico.</p>
+        {CUERPO.map((t) => <label class="check"><input type="checkbox" name="Cuerpo" value={t} /> {t}</label>)}
+        <label>¿Algo más que quieras contarme?
+          <textarea name="Comentarios" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Antes de enviar</legend>
+        <label class="check"><input type="checkbox" name="Consentimiento datos" value="Sí" required /> Acepto que {SITIO.nombre} use estos datos, que incluyen información sobre mi bienestar emocional, solo para preparar mi fórmula. Sé que puedo pedir que se borren cuando quiera.</label>
+        <label class="check"><input type="checkbox" name="Entiende aviso" value="Sí" required /> Entiendo que la fórmula floral es un acompañamiento y no reemplaza la consulta ni el tratamiento con un profesional de la salud.</label>
+      </fieldset>
+
+      <LineasDeAyuda />
+
+      {
+        modo ? (
+          <button class="boton" type="submit">{modo === "whatsapp" ? "Enviar por WhatsApp" : "Enviar cuestionario"}</button>
+        ) : (
+          <>
+            <button class="boton" type="submit" disabled>Enviar cuestionario</button>
+            <p class="borrador">Borrador: falta definir dónde llegan las respuestas (Formspree o WhatsApp en src/config/sitio.ts).</p>
+          </>
+        )
+      }
+      <p class="gracias" id="gracias" hidden>¡Gracias por tomarte este momento! Te escribo en los próximos días para contarte cómo seguimos.</p>
+    </form>
+    <Aviso />
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("cuestionario") as HTMLFormElement;
+  const alerta = document.getElementById("alerta")!;
+  const notaMenor = document.getElementById("nota-menor")!;
+  const paraQuien = document.getElementById("para-quien") as HTMLSelectElement;
+
+  paraQuien.addEventListener("change", () => { notaMenor.hidden = !paraQuien.value.startsWith("Para un hijo"); });
+  form.querySelectorAll<HTMLInputElement>("input[data-alerta]").forEach((c) =>
+    c.addEventListener("change", () => { alerta.hidden = !c.checked; }),
+  );
+
+  function resumen(datos: FormData): string {
+    const lineas: string[] = [];
+    for (const [clave, valor] of datos.entries()) {
+      if (clave.startsWith("_") || !String(valor).trim()) continue;
+      lineas.push(`${clave}: ${valor}`);
+    }
+    return lineas.join("\n");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    const modo = form.dataset.modo;
+    if (!modo) { e.preventDefault(); return; }
+    e.preventDefault();
+    const datos = new FormData(form);
+    if (modo === "whatsapp") {
+      const numero = (form.dataset.whatsapp || "").replace(/\D/g, "");
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(resumen(datos))}`, "_blank", "noopener");
+      return;
+    }
+    const r = await fetch(form.action, { method: "POST", body: datos, headers: { Accept: "application/json" } });
+    if (r.ok) { form.reset(); document.getElementById("gracias")!.hidden = false; }
+    else alert("No se pudo enviar. Probá de nuevo en unos minutos o escribime por Instagram.");
+  });
+</script>
+
+<style>
+  .cuestionario { max-width: 46rem; }
+  .intro { font-size: 1.08rem; color: var(--tinta-suave); }
+  fieldset { border: 1px solid var(--borde); background: var(--papel); border-radius: 12px; padding: 1.2rem 1.4rem 1.4rem; margin: 1.6rem 0; }
+  legend { font-family: var(--serif); font-size: 1.3rem; padding: 0 0.4rem; }
+  label { display: block; margin: 0.8rem 0; font-weight: 600; font-size: 0.95rem; }
+  input:not([type="checkbox"]), select, textarea { display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; border: 1px solid var(--borde); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
+  .fila { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .fila { grid-template-columns: 1fr 1fr; } }
+  .check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; margin: 0.55rem 0; }
+  .check input { margin-top: 0.3rem; accent-color: var(--lavanda); width: 1.05rem; height: 1.05rem; flex: none; }
+  .grupo h3 { font-size: 1.05rem; margin: 1.3rem 0 0.2rem; color: var(--lavanda); }
+  .ayuda-campo, .nota { color: var(--tinta-suave); font-size: 0.93rem; margin: 0.2rem 0 0.6rem; }
+  .trampa { position: absolute; left: -9999px; }
+  .gracias { background: #e5f4e4; padding: 0.9rem 1.1rem; border-radius: 6px; }
+  button[disabled] { opacity: 0.5; cursor: not-allowed; }
+</style>

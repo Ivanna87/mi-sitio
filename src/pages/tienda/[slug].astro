@@ -30,6 +30,7 @@ const { Content } = await elixir.render();
       <h1>Elixir {d.nombre}</h1>
       <p class="bajada">{d.bajada}</p>
       <p><Precio precio={d.precio} /></p>
+      {elixir.slug === "formula-personalizada" && <p><a class="boton" href="/consulta/">Completar el cuestionario</a></p>}
       {
         d.mercadopago ? (
           <a class="boton" href={d.mercadopago} rel="noopener">Comprar con Mercado Pago</a>
