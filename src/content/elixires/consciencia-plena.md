@@ -8,6 +8,8 @@ intencion: "Me trato con amabilidad"
 acuarela: ["#E6CF6E", "#A3A97A"]
 ilustracion: "una flor de Agrimony con los pétalos abriéndose hacia arriba"
 orden: 12
+imagen: "/img/elixires/consciencia-plena.jpg"
+alt: "Etiqueta del elixir con una flor amarilla de Agrimony abriéndose hacia arriba"
 ---
 
 Muchas veces la comida se mezcla con las emociones: comemos por ansiedad, por cansancio o para tapar algo que no queremos mirar. Consciencia Plena es una fórmula de nueve flores pensada para acompañar ese proceso con más amabilidad.

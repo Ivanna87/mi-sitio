@@ -8,6 +8,8 @@ nota: "Se puede diluir 4 gotas en el agua del baño. Consultá siempre con el pe
 acuarela: ["#E3DAF0", "#F6F3FA"]
 ilustracion: "la estrella de seis pétalos de Star of Bethlehem abrazando una hoja de nogal (Walnut)"
 orden: 5
+imagen: "/img/elixires/primeros-pasos.jpg"
+alt: "Etiqueta del elixir con la flor de Star of Bethlehem junto a una hoja de nogal sobre acuarela lavanda"
 ---
 
 La llegada de un bebé es un cambio enorme para toda la familia. Primeros Pasos combina dos flores que tradicionalmente se asocian a los grandes cambios y al impacto de las situaciones nuevas.

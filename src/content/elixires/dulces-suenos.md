@@ -9,6 +9,8 @@ acuarela: ["#9F86C0", "#C8B8E0", "#D6D4DC"]
 ilustracion: "flores de Aspen y White Chestnut bajo un velo traslúcido nocturno"
 orden: 10
 destacado: true
+imagen: "/img/elixires/dulces-suenos.jpg"
+alt: "Etiqueta del elixir con flores de Aspen y White Chestnut bajo un velo en acuarela púrpura"
 ---
 
 ¿Te cuesta desconectar a la noche? Dulces Sueños es una fórmula floral pensada para acompañar tu ritual de noche, cuando los pensamientos siguen dando vueltas. Reúne flores que tradicionalmente se asocian a la mente acelerada, la culpa y los miedos sin nombre.

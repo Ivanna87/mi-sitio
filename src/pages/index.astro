@@ -11,12 +11,15 @@ const destacados = (await getCollection("elixires", ({ data }) => data.destacado
 
 <BaseLayout>
   <section class="portada">
+    <div>
     <h1>{SITIO.bajada}</h1>
     <p>
       Elixires florales hechos a mano en Argentina, pensados para los momentos que todos atravesamos: desconectar a la
       noche, rendir un examen, empezar algo nuevo.
     </p>
     <p><a class="boton" href="/tienda/">Ver elixires</a> <a class="boton secundario" href="/como-elegir/">Cómo elegir</a></p>
+    </div>
+    <img src="/img/portada-frascos.jpg" alt="Tres frascos gotero de vidrio ámbar entre hojas verdes" />
   </section>
 
   <section>
@@ -44,7 +47,9 @@ const destacados = (await getCollection("elixires", ({ data }) => data.destacado
 </BaseLayout>
 
 <style>
-  .portada { padding: 2rem 0 1rem; max-width: 46rem; }
+  .portada { padding: 2rem 0 1rem; display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 800px) { .portada { grid-template-columns: 1.2fr 1fr; } }
+  .portada img { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
   .portada h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
   .portada p { font-size: 1.1rem; color: var(--tinta-suave); }
   section + section { margin-top: 3rem; }
